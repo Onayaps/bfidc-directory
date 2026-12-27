@@ -91,4 +91,23 @@ empty.style.display=visible?'none':'block'}
 q.addEventListener('input',apply);
 document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');active=b.dataset.filter;apply()}));
 </script>
+document.querySelectorAll('.card').forEach(card => {
+  const website = card.querySelector('.visit');
+  const title = card.querySelector('h3');
+
+  if (website && title) {
+    const link = document.createElement('a');
+    link.href = website.href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.style.color = 'inherit';
+    link.style.textDecoration = 'none';
+    link.style.cursor = 'pointer';
+    link.title = 'সংশ্লিষ্ট ওয়েবসাইট খুলুন';
+
+    link.innerHTML = title.innerHTML;
+    title.replaceChildren(link);
+  }
+});
+</script>
 </body></html>
